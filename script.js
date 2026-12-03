@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 let currentResult = null;
 const example = {
   states: ['A','B','C','D','E','F','U'], alphabet: ['0','1'], start: 'A', finals: ['C','F'],
-  transitions: { A:{'0':'B','1':'D'}, B:{'0':'B','1':'C'}, C:{'0':'B','1':'A'}, D:{'0':'E','1':'A'}, E:{'0':'E','1':'F'}, F:{'0':'E','1':'D'}, U:{'0':'U','1':'U'} }
+  transitions: { A:{'0':'B','1':'A'}, B:{'0':'B','1':'C'}, C:{'0':'B','1':'A'}, D:{'0':'E','1':'D'}, E:{'0':'E','1':'F'}, F:{'0':'E','1':'D'}, U:{'0':'U','1':'U'} }
 };
 function csv(value){ return value.split(',').map(x=>x.trim()).filter(Boolean); }
 function setExample(){
