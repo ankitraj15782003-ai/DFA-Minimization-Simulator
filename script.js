@@ -1,12 +1,12 @@
 const $ = id => document.getElementById(id);
 let currentResult = null;
 const example = {
-  states: ['A','B','C','D','E'], alphabet: ['0','1'], start: 'A', finals: ['C','E'],
-  transitions: { A:{'0':'B','1':'D'}, B:{'0':'C','1':'D'}, C:{'0':'C','1':'D'}, D:{'0':'B','1':'E'}, E:{'0':'C','1':'E'} }
+  states: ['A','B','C','D','E','F','U'], alphabet: ['0','1'], start: 'A', finals: ['C','F'],
+  transitions: { A:{'0':'B','1':'D'}, B:{'0':'B','1':'C'}, C:{'0':'B','1':'A'}, D:{'0':'E','1':'A'}, E:{'0':'E','1':'F'}, F:{'0':'E','1':'D'}, U:{'0':'U','1':'U'} }
 };
 function csv(value){ return value.split(',').map(x=>x.trim()).filter(Boolean); }
 function setExample(){
-  $('states').value=example.states.join(', '); $('alphabet').value=example.alphabet.join(', '); $('finals').value=example.finals.join(', '); renderTransitionInputs(example.transitions); $('start').value=example.start; $('inputHint').textContent='Example loaded: strings ending in 00 or 10 are accepted.'; $('error').textContent=''; $('results').classList.add('hidden');
+  $('states').value=example.states.join(', '); $('alphabet').value=example.alphabet.join(', '); $('finals').value=example.finals.join(', '); renderTransitionInputs(example.transitions); $('start').value=example.start; $('inputHint').textContent='Example loaded: the DFA accepts strings ending in 01; redundant and unreachable states are included.'; $('error').textContent=''; $('results').classList.add('hidden');
 }
 function renderTransitionInputs(prefill={}){
   const states=csv($('states').value), alphabet=csv($('alphabet').value); const body=$('transitionTable').querySelector('tbody'); body.innerHTML='';
