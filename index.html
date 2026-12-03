@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DFA Minimization Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">δ</span><div><strong>AutomataLab</strong><small> DFA Minimization Simulator</small></div></div>
+    <div class="top-actions"><span class="status-dot"></span> Interactive learning tool</div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">AUTOMATA THEORY & COMPUTABILITY</div>
+      <h1>DFA <span>Minimization</span> Simulator</h1>
+      <p>Reduce a deterministic finite automaton to an equivalent machine with the fewest possible states. Explore unreachable states, equivalent states and every refinement step.</p>
+      <div class="hero-tags"><span>Reachability analysis</span><span>Partition refinement</span><span>String testing</span></div>
+    </section>
+    <section class="workspace">
+      <div class="section-heading"><div><div class="eyebrow">01 / DEFINE AUTOMATON</div><h2>Input DFA</h2></div><button class="btn btn-ghost" id="loadExample">↻ Load example</button></div>
+      <div class="input-grid">
+        <label>States <input id="states" value="A, B, C, D, E" placeholder="A, B, C" /></label>
+        <label>Alphabet <input id="alphabet" value="0, 1" placeholder="0, 1" /></label>
+        <label>Initial state <select id="start"><option value="A">A</option></select></label>
+        <label>Final states <input id="finals" value="C, E" placeholder="C, E" /></label>
+      </div>
+      <div class="table-title"><div><h3>Transition function</h3><p>For every state and input symbol, specify exactly one destination.</p></div><span class="mini-label">δ (state, symbol)</span></div>
+      <div class="table-wrap"><table id="transitionTable"><thead><tr><th>State</th><th>On 0</th><th>On 1</th></tr></thead><tbody></tbody></table></div>
+      <div class="action-row"><button class="btn btn-primary" id="minimizeBtn">Minimize DFA <span>→</span></button><span class="hint" id="inputHint">The example DFA is ready to minimize.</span></div>
+      <div class="error" id="error" role="alert"></div>
+    </section>
+    <section class="results hidden" id="results">
+      <div class="section-heading"><div><div class="eyebrow">02 / MINIMIZATION RESULTS</div><h2>Your minimized DFA</h2></div><span class="success-pill">✓ Equivalent DFA generated</span></div>
+      <div class="stats-grid" id="stats"></div>
+      <div class="result-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Unreachable states</h3><p>States not reachable from the initial state are removed.</p></div></div><div id="unreachable" class="chip-list"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Final equivalence groups</h3><p>States in the same group are indistinguishable.</p></div></div><div id="groups" class="group-list"></div></article>
+      </div>
+      <article class="panel steps-panel"><div class="panel-head"><div><h3>Partition refinement steps</h3><p>Watch how the initial partition is repeatedly divided.</p></div></div><div id="steps"></div></article>
+      <div class="result-grid tables-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Original DFA</h3><p>After unreachable-state removal.</p></div></div><div class="table-wrap"><table id="originalResult"></table></div></article>
+        <article class="panel highlight-panel"><div class="panel-head"><div><h3>Minimized DFA</h3><p>Each state represents an equivalence class.</p></div></div><div class="table-wrap"><table id="minimizedResult"></table></div></article>
+      </div>
+      <article class="panel tester"><div class="panel-head"><div><h3>String acceptance tester</h3><p>Compare the original DFA and minimized DFA on the same input.</p></div></div><div class="test-controls"><label>Input string <input id="testString" value="001" placeholder="e.g. 0101" /></label><button class="btn btn-primary" id="testBtn">Test string</button></div><div id="testResults" class="test-results"></div></article>
+    </section>
+    <section class="theory">
+      <div class="eyebrow">QUICK CONCEPT GUIDE</div><h2>How DFA minimization works</h2>
+      <div class="theory-grid">
+        <div><b>1. Remove unreachable states</b><p>Starting from the initial state, follow all transitions. Any state never visited is unreachable and can be deleted.</p></div>
+        <div><b>2. Initial partition</b><p>Separate states into two groups: final states and non-final states. A final state can never be equivalent to a non-final state.</p></div>
+        <div><b>3. Refine partitions</b><p>Split a group when its states transition to different groups for at least one input symbol. Repeat until no group changes.</p></div>
+        <div><b>4. Build the minimized DFA</b><p>Replace each final group with one state. Transitions between groups form the minimized automaton.</p></div>
+      </div>
+      <div class="note"><strong>Important:</strong> DFA minimization preserves the language accepted by the automaton. The minimized DFA is equivalent to the original DFA but has no unnecessary reachable equivalent states.</div>
+    </section>
+    <footer>AutomataLab · DFA Minimization Simulator <span>Educational project</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
